@@ -1,0 +1,14 @@
+services:
+
+  demo-fastapi-app:
+    container_name: demo-fastapi-app 
+    image: demo-fastapi-app
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+    ports:
+      - "${APP_PORT}:${APP_PORT}"
+    volumes:
+      - ./app:/app/src
+    env_file:
+      - .env

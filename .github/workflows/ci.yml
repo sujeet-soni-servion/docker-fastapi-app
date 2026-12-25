@@ -13,7 +13,7 @@ env:
   PYTHON_VERSION: "3.12"
 
 concurrency:
-  group: ci-{{ github.workflow }}-{{ github.ref}}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
-          cache-dependency-path: pip install -r requirements*.txt
+          cache-dependency-path: requirements*.txt
 
       - name: Install dependencies
         run: pip install -r requirements.txt

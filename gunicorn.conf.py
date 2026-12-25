@@ -1,23 +1,22 @@
 import multiprocessing
 import os
 
-bind=f"0.0.0.0:{os.getenv('APP_PORT', 8000)}"
+bind = f"0.0.0.0:{os.getenv('APP_PORT', 8000)}"
 
-workers=multiprocessing.cpu_count() * 2 + 1
+workers = multiprocessing.cpu_count() * 2 + 1
 
-worker_class="uvicorn.workers.UvicornWorker"
+worker_class = "uvicorn.workers.UvicornWorker"
 
-max_requests=1000
+max_requests = 1000
 
-max_requests_jitter=50
+max_requests_jitter = 50
 
-accesslogs="-"
-errorlogs="-"
-loglevel="info"
+accesslogs = "-"
+errorlogs = "-"
+loglevel = "info"
 
-timeout=30
+timeout = 30
 
-preload_app=True
+preload_app = True
 
-keepalive=120
-
+keepalive = 120

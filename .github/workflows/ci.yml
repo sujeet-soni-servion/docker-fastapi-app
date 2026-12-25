@@ -39,13 +39,6 @@ jobs:
       - name: Ruff check format
         run: ruff format --check .
 
-        
-
-  test:
-    name: Test (python {{ env.PYTHON_VERSION}})
-
-  dependency-audit:
-    name: Dependency vulnerability check
 
   ci-success:
     name: CI Success

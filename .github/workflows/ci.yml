@@ -40,7 +40,7 @@ jobs:
         run: ruff format --check .
 
   test:
-    name: Test (Python ${{ env.PYTHON_VERSION }})
+    name: Test (Python ${{ martix.python-version }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:

@@ -20,7 +20,7 @@ jobs:
   lint:  
     name: Lint
     runs-on: ubuntu-latest
-    timout-minute: 10
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
 

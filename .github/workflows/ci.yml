@@ -39,11 +39,49 @@ jobs:
       - name: Ruff check format
         run: ruff format --check .
 
+  test:
+    name: Test (Python ${{ env.PYTHON_VERSION }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: true
+      matrix:
+        python-version: ["3.12"]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pip install -r requirements*.txt
+          
+      - name: Install dependecies
+        run: pip install -r requirements.txt
+
+      - name: Run pytest with coverage
+        run: > 
+          pytest
+          --cov=app
+          --cov-report=term-missing
+          --cov-report=xml
+          --cov-fail-under=80
+          --junitxml=pytest-results.xml
+      
+      - name: Upload test and coverage results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifacts@v6
+        with:
+          name: test-coverage-py${{ matrix.python-version }}
+          path: |
+            pytest-results.xml
+            coverage.xml
 
   ci-success:
     name: CI Success
     if: ${{ always() }}
-    needs: [lint]
+    needs: [lint, test]
     runs-on: ubuntu-latest
     steps:
       - name: Fail unless every job succeeded
